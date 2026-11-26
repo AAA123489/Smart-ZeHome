@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>择居研究室</title>
+<style>
+  :root {
+    --canvas: #0F161E;
+    --panel: #16202B;
+    --panel-2: #1B2735;
+    --border: #26313E;
+    --border-soft: #1E2934;
+    --text: #E6EDF3;
+    --muted: #8B98A5;
+    --signal: #67DFD4;
+    --signal-ink: #062B28;
+    --signal-dim: rgba(103, 223, 212, .12);
+    --warn: #FFB454;
+    --danger: #FF6B6B;
+    --ok: #7ED9A0;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--canvas);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+
+  button {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, opacity .15s;
+  }
+  button:hover { border-color: var(--signal); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary {
+    background: var(--signal);
+    color: var(--signal-ink);
+    border-color: var(--signal);
+    font-weight: 700;
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+  button.ghost:hover { color: var(--text); border-color: var(--signal); }
+
+  .mode-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    color: var(--signal); background: var(--signal-dim);
+    border: 1px solid rgba(103,223,212,.25);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .mode-badge.demo { color: var(--warn); background: rgba(255,180,84,.1); border-color: rgba(255,180,84,.3); }
+
+  /* ---------- 对话首页 ---------- */
+  .home {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 32px 20px;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(103,223,212,.08), transparent 60%),
+      var(--canvas);
+  }
+  .home-inner { width: 100%; max-width: 720px; }
+  .brand { text-align: center; margin-bottom: 28px; }
+  .brand h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 18px 0 10px; line-height: 1.2; letter-spacing: .01em;
+  }
+  .brand h1 .accent { color: var(--signal); }
+  .brand .subtitle { color: var(--muted); margin: 0; font-size: 15px; }
+  .home-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .home-card textarea {
+    width: 100%; min-height: 108px; resize: vertical;
+    background: var(--canvas); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; font: inherit; line-height: 1.6;
+  }
+  .home-card textarea:focus { outline: none; border-color: var(--signal); }
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .switch-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 11px 14px; border-radius: 10px; cursor: pointer; user-select: none;
+  }
+  .switch-row .lbl { font-size: 14px; }
+  .switch-row .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .switch-row input { display: none; }
+  .switch-track {
+    flex: 0 0 auto; width: 42px; height: 24px; border-radius: 999px;
+    background: #2A3644; position: relative; transition: background .2s;
+  }
+  .switch-track::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    background: #7A8894; border-radius: 50%; transition: left .2s, background .2s;
+  }
+  .switch-row input:checked + .switch-track { background: var(--signal); }
+  .switch-row input:checked + .switch-track::after { left: 21px; background: var(--signal-ink); }
+  .switch-row.disabled { opacity: .5; cursor: not-allowed; }
+  .switch-row .badge-off { font-size: 11px; color: var(--warn); }
+
+  .home-actions { display: flex; gap: 12px; margin-top: 4px; }
+  .home-actions .primary { flex: 1; padding: 12px; }
+  .error { color: var(--danger); font-size: 14px; margin-top: 12px; min-height: 20px; }
+  .spinner {
+    width: 15px; height: 15px; border: 2px solid rgba(0,0,0,.25);
+    border-top-color: currentColor; border-radius: 50%;
+    display: inline-block; animation: spin .7s linear infinite; vertical-align: -2px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- 工作台 ---------- */
+  .workbench { min-height: 100vh; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; background: rgba(15,22,30,.9); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-title { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; }
+  .wb-grid {
+    flex: 1; width: 100%; max-width: 1792px; margin: 0 auto;
+    display: grid; grid-template-columns: 300px 1fr; gap: 0;
+  }
+  .rail { border-right: 1px solid var(--border); padding: 18px 16px; overflow-y: auto; }
+  .rail details { margin-bottom: 12px; }
+  .rail summary { cursor: pointer; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .rail .kv { font-size: 13px; color: var(--text); margin: 8px 0 0; padding: 10px 12px; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 8px; }
+  .rail .kv .q { color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+
+  .phase-steps { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+  .phase-step { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; color: var(--muted); font-size: 13px; }
+  .phase-step .dot {
+    flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; margin-top: 5px;
+    background: #2A3644; border: 2px solid transparent;
+  }
+  .phase-step.active { color: var(--signal); }
+  .phase-step.active .dot { background: var(--signal); box-shadow: 0 0 0 4px var(--signal-dim); }
+  .phase-step.done { color: var(--text); }
+  .phase-step.done .dot { background: var(--ok); }
+  .phase-step .bar { width: 1px; height: 16px; background: var(--border); margin-left: 4px; }
+
+  .rail-plan { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .rail-step {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 11px; border-radius: 9px; border: 1px solid var(--border-soft);
+    background: var(--panel); cursor: pointer; transition: border-color .15s;
+  }
+  .rail-step:hover { border-color: var(--signal); }
+  .rail-step .idx { flex: 0 0 auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rail-step .t { font-size: 13px; line-height: 1.45; }
+  .rail-step .st { flex: 0 0 auto; margin-left: auto; font-size: 11px; white-space: nowrap; }
+  .rail-step.running { border-color: var(--signal); background: var(--signal-dim); }
+  .rail-step.running .st { color: var(--signal); }
+  .rail-step.done .st { color: var(--ok); }
+  .rail-step.incomplete .st { color: var(--warn); }
+  .rail-step.interrupted .st { color: var(--danger); }
+  .rail-step.report-entry { border-style: dashed; }
+
+  .detail { padding: 24px 28px; overflow-y: auto; }
+  .detail h2 { font-size: 22px; margin: 0 0 6px; }
+  .detail .lead { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field label { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .field input, .field textarea {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 11px 13px; font: inherit;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--signal); }
+  .field .req { color: var(--danger); }
+  .field-full { grid-column: 1 / -1; }
+  .city-hint { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .city-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .city-row input {
+    flex: 1; background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 11px 13px; font: inherit;
+  }
+  .city-row input:focus { outline: none; border-color: var(--signal); }
+  .city-remove {
+    flex: 0 0 auto; width: 40px; padding: 0; border-radius: 9px;
+    color: var(--muted); font-size: 18px; line-height: 1;
+  }
+  .city-remove:disabled { opacity: .3; cursor: not-allowed; }
+  .add-city-btn { margin-top: 8px; color: var(--signal); }
+  .add-city-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .form-error { color: var(--danger); font-size: 14px; margin-top: 14px; min-height: 20px; }
+  .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .actions-row .spacer { flex: 1; }
+
+  .step-card {
+    border: 1px solid var(--border); background: var(--panel);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .step-card .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .step-card .step-num {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 7px;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    background: var(--signal-dim); color: var(--signal);
+  }
+  .step-card .step-title { font-weight: 700; font-size: 15px; }
+  .step-card .step-kind { margin-left: auto; font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
+  .step-card .step-desc { color: var(--muted); font-size: 14px; margin: 0; }
+  .step-card input, .step-card textarea {
+    width: 100%; background: var(--canvas); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font: inherit; margin-top: 6px;
+  }
+
+  .feed { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+  .feed-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 13px; border: 1px solid var(--border-soft); border-radius: 9px;
+    background: var(--panel); font-size: 14px;
+  }
+  .feed-item .tick { flex: 0 0 auto; color: var(--signal); margin-top: 1px; }
+  .feed-empty { color: var(--muted); font-size: 14px; padding: 12px 2px; }
+  .current-step-banner {
+    display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 11px; background: var(--panel);
+    margin-bottom: 18px; max-width: 860px;
+  }
+  .current-step-banner .loading { color: var(--signal); }
+  .current-step-banner .t { font-weight: 600; }
+
+  .report { max-width: 860px; }
+  .report .report-body { margin-top: 4px; }
+  .report h1 { font-size: 26px; line-height: 1.25; margin: 0 0 16px; }
+  .report h2 { font-size: 19px; margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .report table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 14px; }
+  .report th, .report td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+  .report th { background: var(--panel-2); color: var(--signal); font-weight: 700; }
+  .report td:first-child { color: var(--muted); }
+  .report ul { padding-left: 20px; }
+  .report li { margin: 4px 0; }
+  .report strong { color: var(--signal); }
+  .report .cursor { display: inline-block; width: 8px; height: 16px; background: var(--signal); animation: blink 1s steps(2) infinite; vertical-align: -2px; margin-left: 2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .report-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .error-banner {
+    display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px;
+    border: 1px solid rgba(255,107,107,.4); background: rgba(255,107,107,.08);
+    border-radius: 11px; color: var(--danger); max-width: 860px; margin-bottom: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .wb-grid { grid-template-columns: 1fr; }
+    .rail { border-right: 0; border-bottom: 1px solid var(--border); max-height: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .toggles { grid-template-columns: 1fr; }
+    .home-actions { flex-direction: column; }
+    .detail { padding: 18px 16px; }
+  }
+  @media (max-width: 390px) {
+    .topbar-title { font-size: 14px; }
+    .actions-row button { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 对话首页 -->
+  <section id="view-home" class="home">
+    <div class="home-inner">
+      <div class="brand">
+        <span class="mode-badge" id="home-mode-badge"></span>
+        <h1>下一站，<span class="accent">去哪座城市？</span></h1>
+        <p class="subtitle">比较城市的岗位、合租月租与生活成本，估算每月大约能剩多少钱。</p>
+      </div>
+      <div class="home-card">
+        <textarea id="question-input" placeholder="用一句话说说你的情况，例如：我是应届生，想比较杭州和成都的 AI 算法工程师岗位、合租月租和不含房租的生活成本。"></textarea>
+        <div class="toggles">
+          <label class="switch-row" id="web-row">
+            <span class="lbl">联网搜索<span class="hint">使用公开网页检索</span></span>
+            <input type="checkbox" id="web-search" checked>
+            <span class="switch-track"></span>
+          </label>
+          <label class="switch-row" id="local-row">
+            <span class="lbl">本地知识库检索<span class="hint">查询本地历史档案</span></span>
+            <input type="checkbox" id="local-search" checked>
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="home-actions">
+          <button type="button" id="try-example" class="ghost">试试杭州与成都</button>
+          <button type="button" id="parse-btn" class="primary">解析需求</button>
+        </div>
+        <div class="error" id="home-error"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作台 -->
+  <section id="view-workbench" class="workbench hidden">
+    <header class="topbar">
+      <div class="topbar-title">择居研究室 <span class="mode-badge" id="wb-mode-badge"></span></div>
+      <button type="button" id="new-research" class="ghost">新研究</button>
+    </header>
+    <div class="wb-grid">
+      <aside class="rail">
+        <div class="rail-context">
+          <details open>
+            <summary>研究范围</summary>
+            <div class="kv" id="rail-scope"></div>
+          </details>
+          <details>
+            <summary>原始问题</summary>
+            <div class="kv"><div class="q" id="rail-question"></div></div>
+          </details>
+        </div>
+        <nav class="phase-steps" id="phase-steps"></nav>
+        <div class="rail-plan" id="rail-plan"></div>
+      </aside>
+
+      <main class="detail">
+        <!-- 确认范围 -->
+        <div id="phase-scope" class="phase hidden">
+          <h2>确认研究范围</h2>
+          <p class="lead">核对系统理解的城市和岗位，缺项请补填。</p>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label>对比城市 <span class="req">*</span> <span class="city-hint">（2–5 座）</span></label>
+              <div id="scope-cities"></div>
+              <button type="button" id="add-city" class="ghost add-city-btn">+ 添加城市</button>
+            </div>
+            <div class="field">
+              <label>目标岗位 <span class="req">*</span></label>
+              <input id="scope-job" placeholder="例如：AI 算法工程师">
+            </div>
+            <div class="field">
+              <label>经验要求</label>
+              <input id="scope-experience" placeholder="例如：应届生（可留空）">
+            </div>
+          </div>
+          <div class="form-error" id="scope-error"></div>
+          <div class="actions-row">
+            <button type="button" id="edit-question" class="ghost">修改原问题</button>
+            <span class="spacer"></span>
+            <button type="button" id="view-plan" class="primary">查看研究计划</button>
+          </div>
+        </div>
+
+        <!-- 核对计划 -->
+        <div id="phase-plan" class="phase hidden">
+          <h2>核对研究计划</h2>
+          <p class="lead">接下来会查什么？可调整步骤的标题和说明。</p>
+          <div id="plan-list"></div>
+          <div class="form-error" id="plan-error"></div>
+          <div class="actions-row" id="plan-actions-read">
+            <button type="button" id="edit-plan">编辑计划</button>
+            <button type="button" id="regenerate">重新生成</button>
+            <span class="spacer"></span>
+            <button type="button" id="modify-scope" class="ghost">修改范围</button>
+            <button type="button" id="start-research" class="primary">开始研究</button>
+          </div>
+          <div class="actions-row hidden" id="plan-actions-edit">
+            <button type="button" id="save-plan" class="primary">保存计划</button>
+            <button type="button" id="cancel-plan" class="ghost">取消</button>
+          </div>
+        </div>
+
+        <!-- 执行研究 -->
+        <div id="phase-research" class="phase hidden">
+          <div class="error-banner hidden" id="research-error"></div>
+          <div id="research-body"></div>
+          <div class="actions-row" id="research-actions">
+            <button type="button" id="follow-current" class="ghost">跟随当前步骤</button>
+            <button type="button" id="goto-report" class="ghost">查看报告</button>
+            <span class="spacer"></span>
+            <button type="button" id="retry-research" class="hidden">按原范围重试</button>
+          </div>
+        </div>
+
+        <!-- 报告 -->
+        <div id="phase-report" class="phase hidden">
+          <div class="report">
+            <div class="report-body" id="report-body"></div>
+            <div class="report-actions">
+              <button type="button" id="download-report" class="primary" disabled>下载 Markdown</button>
+              <button type="button" id="report-modify-scope" class="ghost">修改范围重新研究</button>
+              <button type="button" id="report-new" class="ghost">开始新研究</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+<script>
+(function () {
+  "use strict";
+
+  var PHASES = ["范围", "计划", "执行", "报告"];
+  var KIND_LABEL = { salary: "岗位与薪资", rent: "合租月租", living: "不含租金的月生活费" };
+
+  var state = {
+    mode: "demo",
+    webAvailable: true,
+    localAvailable: true,
+    webSearch: true,
+    localSearch: true,
+    question: "",
+    scope: { cities: [], job: "", experience: "" },
+    planId: null,
+    steps: [],
+    phase: "home",
+    planEditing: false,
+    research: { currentIndex: 0, selectedIndex: null, detailView: "activity", activities: {}, report: "", done: false, error: null }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- 视图与阶段 ---------- */
+  function showView(view) {
+    $("view-home").classList.toggle("hidden", view !== "home");
+    $("view-workbench").classList.toggle("hidden", view !== "workbench");
+  }
+  function setPhase(phase) {
+    state.phase = phase;
+    var ids = { scope: "phase-scope", plan: "phase-plan", research: "phase-research", report: "phase-report" };
+    Object.keys(ids).forEach(function (k) {
+      $(ids[k]).classList.toggle("hidden", k !== phase);
+    });
+    renderRail();
+    if (phase === "scope") renderScopeForm();
+    if (phase === "plan") renderPlan();
+    if (phase === "research") renderResearchBody();
+    if (phase === "report") renderReport();
+  }
+
+  function setModeBadges() {
+    var badge = state.mode === "demo" ? "课堂演示 · 模拟数据" : "真实联调";
+    $("home-mode-badge").textContent = badge;
+    $("wb-mode-badge").textContent = badge;
+    if (state.mode === "demo") {
+      $("home-mode-badge").classList.add("demo");
+      $("wb-mode-badge").classList.add("demo");
+    }
+  }
+
+  /* ---------- 左侧进度栏 ---------- */
+  function renderRail() {
+    // 范围摘要
+    var s = state.scope;
+    var scopeLines = [];
+    var cities = (s.cities || []).filter(Boolean);
+    if (cities.length) scopeLines.push("城市：" + cities.join(" 与 "));
+    if (s.job) scopeLines.push("岗位：" + s.job);
+    if (s.experience) scopeLines.push("经验：" + s.experience);
+    $("rail-scope").textContent = scopeLines.length ? scopeLines.join(" · ") : "尚未确认";
+    $("rail-question").textContent = state.question || "—";
+
+    // 阶段进度
+    var phaseIdx = { home: 0, scope: 0, plan: 1, research: 2, report: 3 }[state.phase];
+    var html = "";
+    PHASES.forEach(function (name, i) {
+      var cls = "phase-step";
+      if (i === phaseIdx) cls += " active";
+      else if (i < phaseIdx) cls += " done";
+      html += '<div class="' + cls + '"><span class="dot"></span>' + name + "</div>";
+      if (i < PHASES.length - 1) html += '<div class="bar" style="margin-left:4px"></div>';
+    });
+    $("phase-steps").innerHTML = html;
+
+    // 计划步骤
+    var rail = $("rail-plan");
+    if (!state.steps.length) { rail.innerHTML = ""; return; }
+    var items = "";
+    state.steps.forEach(function (step, i) {
+      var cls = "rail-step";
+      var label = "";
+      if (state.phase === "research" || state.phase === "report") {
+        var st = stepStatus(step, i);
+        if (st === "running") { cls += " running"; label = "进行中"; }
+        else if (st === "done") { cls += " done"; label = "已完成"; }
+        else if (st === "incomplete") { cls += " incomplete"; label = "有缺项"; }
+        else if (st === "interrupted") { cls += " interrupted"; label = "已中断"; }
+        else label = "待执行";
+      }
+      items += '<div class="' + cls + '" data-index="' + i + '">' +
+        '<span class="idx">' + (i + 1) + '</span>' +
+        '<span class="t">' + escapeHtml(step.title) + '</span>' +
+        (label ? '<span class="st">' + label + "</span>" : "") +
+        "</div>";
+    });
+    var reportCls = "rail-step report-entry";
+    if (state.phase === "report") reportCls += " running";
+    items += '<div class="' + reportCls + '" data-index="report">' +
+      '<span class="idx">◆</span><span class="t">生成报告</span>' +
+      (state.phase === "report" ? '<span class="st" style="color:var(--signal)">已生成</span>' : "") +
+      "</div>";
+    rail.innerHTML = items;
+
+    rail.querySelectorAll(".rail-step[data-index]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var v = el.getAttribute("data-index");
+        if (v === "report") { viewReport(); return; }
+        if (state.phase === "research") viewStep(parseInt(v, 10));
+      });
+    });
+  }
+
+  function stepStatus(step, index) {
+    if (state.research && state.research.error && index === state.research.currentIndex && !state.research.done) return "interrupted";
+    if (state.research && !state.research.done && index === state.research.currentIndex) return "running";
+    if (step.status === "done") return "done";
+    if (step.status === "incomplete") return "incomplete";
+    // 已走过的步骤视为完成
+    if (state.research && !state.research.done && index < state.research.currentIndex) return "done";
+    return "pending";
+  }
+
+  /* ---------- 范围表单 ---------- */
+  function renderScopeForm() {
+    if (!state.scope.cities || state.scope.cities.length < 2) {
+      state.scope.cities = ["", ""];
+    }
+    renderCityInputs();
+    $("scope-job").value = state.scope.job || "";
+    $("scope-experience").value = state.scope.experience || "";
+    $("scope-error").textContent = "";
+  }
+
+  function renderCityInputs() {
+    var cities = state.scope.cities.slice();
+    while (cities.length < 2) cities.push("");
+    var container = $("scope-cities");
+    var html = "";
+    cities.forEach(function (c, i) {
+      html += '<div class="city-row">' +
+        '<input class="city-input" data-index="' + i + '" placeholder="城市 ' + (i + 1) + '" value="' + escapeHtml(c || "") + '">' +
+        '<button type="button" class="city-remove" data-index="' + i + '" title="移除">×</button>' +
+        "</div>";
+    });
+    container.innerHTML = html;
+    updateCityControls();
+  }
+
+  function readCityInputs() {
+    var inputs = document.querySelectorAll(".city-input");
+    var cities = [];
+    inputs.forEach(function (inp) { cities.push(inp.value.trim()); });
+    state.scope.cities = cities;
+  }
+
+  function updateCityControls() {
+    var count = document.querySelectorAll(".city-input").length;
+    document.querySelectorAll(".city-remove").forEach(function (btn) {
+      btn.disabled = count <= 2;
+    });
+    $("add-city").disabled = count >= 5;
+  }
+
+  function readScopeForm() {
+    readCityInputs();
+    return {
+      cities: state.scope.cities,
+      job: $("scope-job").value.trim(),
+      experience: $("scope-experience").value.trim()
+    };
+  }
+
+  /* ---------- 计划渲染 ---------- */
+  function renderPlan() {
+    var list = $("plan-list");
+    var html = "";
+    state.steps.forEach(function (step, i) {
+      var kind = step.kind ? KIND_LABEL[step.kind] || step.kind : (step.step_type === "processing" ? "计算" : "取证");
+      html += '<div class="step-card">';
+      html += '<div class="step-head"><span class="step-num">' + (i + 1) + '</span>' +
+        '<span class="step-title">' + escapeHtml(step.title) + '</span>' +
+        '<span class="step-kind">' + escapeHtml(kind) + "</span></div>";
+      if (state.planEditing) {
+        html += '<input data-edit="title" data-index="' + i + '" value="' + escapeHtml(step.title) + '">';
+        html += '<textarea data-edit="desc" data-index="' + i + '" rows="2">' + escapeHtml(step.description) + "</textarea>";
+      } else {
+        html += '<p class="step-desc">' + escapeHtml(step.description) + "</p>";
+      }
+      html += "</div>";
+    });
+    list.innerHTML = html;
+    $("plan-actions-read").classList.toggle("hidden", state.planEditing);
+    $("plan-actions-edit").classList.toggle("hidden", !state.planEditing);
+    $("plan-error").textContent = "";
+  }
+
+  /* ---------- 执行详情 ---------- */
+  function renderResearchBody() {
+    var body = $("research-body");
+    var r = state.research;
+    if (r.detailView === "report" || r.report) {
+      renderReportStream(body);
+      $("research-actions").classList.remove("hidden");
+      return;
+    }
+    var step = state.steps[r.selectedIndex == null ? r.currentIndex : r.selectedIndex];
+    var idx = r.selectedIndex == null ? r.currentIndex : r.selectedIndex;
+    var activities = r.activities[idx] || [];
+    var html = "";
+    html += '<div class="current-step-banner">';
+    html += '<span class="loading"><span class="spinner"></span></span>';
+    html += '<span class="t">第 ' + (idx + 1) + ' 步 · ' + escapeHtml(step ? step.title : "") + "</span>";
+    html += "</div>";
+    html += '<div class="feed">';
+    if (!activities.length) html += '<div class="feed-empty">正在准备取证…</div>';
+    activities.forEach(function (a) {
+      html += '<div class="feed-item"><span class="tick">✓</span><span>' + escapeHtml(a) + "</span></div>";
+    });
+    html += "</div>";
+    body.innerHTML = html;
+    $("research-actions").classList.remove("hidden");
+  }
+
+  function viewStep(index) {
+    state.research.selectedIndex = index;
+    state.research.detailView = "activity";
+    renderResearchBody();
+  }
+  function viewReport() {
+    state.research.detailView = "report";
+    renderResearchBody();
+  }
+
+  /* ---------- 报告 ---------- */
+  function renderReport() {
+    renderMarkdownInto($("report-body"), state.research.report || "", false);
+    $("download-report").disabled = !state.research.done;
+  }
+  function renderReportStream(container) {
+    renderMarkdownInto(container, state.research.report || "", !state.research.done);
+  }
+
+  /* ---------- 轻量 Markdown 渲染（禁用原始 HTML） ---------- */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function inlineMd(s) {
+    return escapeHtml(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  function renderMarkdownInto(container, md, streaming) {
+    var lines = (md || "").split("\n");
+    var html = "";
+    var i = 0;
+    var listOpen = false;
+    var table = [];
+    function flushList() { if (listOpen) { html += "</ul>"; listOpen = false; } }
+    function flushTable() {
+      if (!table.length) return;
+      var rows = table.filter(function (r) { return !/^\s*\|[\s:\-|]+\|\s*$/.test(r); });
+      if (rows.length) {
+        html += "<table><thead><tr>";
+        var heads = rows[0].replace(/^\||\|$/g, "").split("|");
+        heads.forEach(function (h) { html += "<th>" + inlineMd(h.trim()) + "</th>"; });
+        html += "</tr></thead><tbody>";
+        for (var k = 1; k < rows.length; k++) {
+          html += "<tr>";
+          var cells = rows[k].replace(/^\||\|$/g, "").split("|");
+          cells.forEach(function (c) { html += "<td>" + inlineMd(c.trim()) + "</td>"; });
+          html += "</tr>";
+        }
+        html += "</tbody></table>";
+      }
+      table = [];
+    }
+    while (i < lines.length) {
+      var line = lines[i];
+      if (/^\s*\|/.test(line)) { flushList(); table.push(line); i++; continue; }
+      flushTable();
+      if (/^###\s+/.test(line)) { flushList(); html += "<h3>" + inlineMd(line.replace(/^###\s+/, "")) + "</h3>"; }
+      else if (/^##\s+/.test(line)) { flushList(); html += "<h2>" + inlineMd(line.replace(/^##\s+/, "")) + "</h2>"; }
+      else if (/^#\s+/.test(line)) { flushList(); html += "<h1>" + inlineMd(line.replace(/^#\s+/, "")) + "</h1>"; }
+      else if (/^\s*[-*]\s+/.test(line)) {
+        if (!listOpen) { html += "<ul>"; listOpen = true; }
+        html += "<li>" + inlineMd(line.replace(/^\s*[-*]\s+/, "")) + "</li>";
+      }
+      else if (line.trim() === "") { flushList(); }
+      else { flushList(); html += "<p>" + inlineMd(line) + "</p>"; }
+      i++;
+    }
+    flushList(); flushTable();
+    if (streaming) html += '<span class="cursor"></span>';
+    container.innerHTML = html;
+    if (streaming) container.scrollIntoView({ block: "end", behavior: "smooth" });
+  }
+
+  /* ---------- 网络请求 ---------- */
+  async function postJson(url, body) {
+    var res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    var data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      var msg = (data && (data.detail || data.message)) || ("请求失败（" + res.status + "）");
+      var err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  async function readEvents(res, onEvent) {
+    var reader = res.body.getReader();
+    var decoder = new TextDecoder();
+    var buffer = "";
+    while (true) {
+      var chunk = await reader.read();
+      if (chunk.done) break;
+      buffer += decoder.decode(chunk.value, { stream: true });
+      var idx;
+      while ((idx = buffer.indexOf("\n")) >= 0) {
+        var line = buffer.slice(0, idx).trim();
+        buffer = buffer.slice(idx + 1);
+        if (line) { try { onEvent(JSON.parse(line)); } catch (e) {} }
+      }
+    }
+    if (buffer.trim()) { try { onEvent(JSON.parse(buffer.trim())); } catch (e) {} }
+  }
+
+  /* ---------- 事件处理 ---------- */
+  function handleEvent(ev) {
+    if (!ev || !ev.type) return;
+    switch (ev.type) {
+      case "stage":
+        state.research.currentIndex = ev.index;
+        if (ev.steps) state.steps = ev.steps;
+        renderRail();
+        if (state.research.detailView === "activity" && state.research.selectedIndex == null) renderResearchBody();
+        break;
+      case "activity":
+        (state.research.activities[ev.index] = state.research.activities[ev.index] || []).push(ev.message);
+        if (state.research.detailView === "activity" && (state.research.selectedIndex == null || state.research.selectedIndex === ev.index)) {
+          renderResearchBody();
+        }
+        break;
+      case "report_delta":
+        state.research.report += ev.text;
+        if (state.research.selectedIndex == null) state.research.detailView = "report";
+        renderResearchBody();
+        break;
+      case "done":
+        state.research.done = true;
+        state.research.report = ev.markdown || state.research.report;
+        if (ev.steps) state.steps = ev.steps;
+        state.research.detailView = "report";
+        renderRail();
+        setPhase("report");
+        break;
+      case "error":
+        state.research.error = ev.message;
+        $("research-error").textContent = "本次研究未完成：" + ev.message;
+        $("research-error").classList.remove("hidden");
+        $("retry-research").classList.remove("hidden");
+        renderRail();
+        break;
+    }
+  }
+
+  /* ---------- 交互绑定 ---------- */
+  async function loadConfig() {
+    try {
+      var cfg = await (await fetch("/api/config")).json();
+      state.mode = cfg.mode || "demo";
+      state.webAvailable = !!cfg.web_search;
+      state.localAvailable = !!cfg.local_search;
+    } catch (e) {
+      state.mode = "demo";
+    }
+    setModeBadges();
+    // 配置开关
+    if (!state.webAvailable) {
+      $("web-search").checked = false;
+      state.webSearch = false;
+      $("web-row").classList.add("disabled");
+      $("web-row").querySelector(".lbl").innerHTML += '<span class="badge-off">（未配置）</span>';
+      $("web-search").disabled = true;
+    }
+    if (!state.localAvailable) {
+      $("local-search").checked = false;
+      state.localSearch = false;
+      $("local-row").classList.add("disabled");
+      $("local-search").disabled = true;
+    }
+  }
+
+  function parseQuestion() {
+    var q = $("question-input").value.trim();
+    if (!q) { $("home-error").textContent = "请输入你的择居问题。"; return; }
+    $("home-error").textContent = "";
+    state.question = q;
+    state.webSearch = $("web-search").checked;
+    state.localSearch = $("local-search").checked;
+    var btn = $("parse-btn");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 正在解析';
+    postJson("/api/parse", { question: q }).then(function (data) {
+      state.scope = data.scope || { cities: [], job: "", experience: "" };
+      if (!state.scope.cities) state.scope.cities = [];
+      showView("workbench");
+      setPhase("scope");
+    }).catch(function (err) {
+      $("home-error").textContent = err.message || "解析失败，请重试。";
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = "解析需求";
+    });
+  }
+
+  function submitPlan() {
+    state.scope = readScopeForm();
+    $("scope-error").textContent = "";
+    var btn = $("view-plan");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 正在规划';
+    postJson("/api/plan", {
+      question: state.question,
+      scope: state.scope,
+      web_search: state.webSearch,
+      local_search: state.localSearch
+    }).then(function (data) {
+      state.planId = data.plan_id;
+      state.steps = data.steps || [];
+      state.scope = data.scope || state.scope;
+      state.planEditing = false;
+      setPhase("plan");
+    }).catch(function (err) {
+      $("scope-error").textContent = err.message || "规划失败，请重试。";
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = "查看研究计划";
+    });
+  }
+
+  function startResearch() {
+    state.research = { currentIndex: 0, selectedIndex: null, detailView: "activity", activities: {}, report: "", done: false, error: null };
+    $("research-error").classList.add("hidden");
+    $("research-error").textContent = "";
+    $("retry-research").classList.add("hidden");
+    setPhase("research");
+    fetch("/api/research", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: state.question, scope: state.scope, plan_id: state.planId })
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (d) {
+          var err = new Error(d.detail || ("请求失败（" + res.status + "）"));
+          err.status = res.status;
+          throw err;
+        });
+      }
+      return readEvents(res, handleEvent);
+    }).catch(function (err) {
+      state.research.error = err.message || "连接中断。";
+      $("research-error").textContent = "本次研究未完成：" + (err.message || "连接中断。");
+      $("research-error").classList.remove("hidden");
+      $("retry-research").classList.remove("hidden");
+      renderRail();
+    });
+  }
+
+  function downloadReport() {
+    var blob = new Blob([state.research.report || ""], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "择居报告.md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function resetAll() {
+    state.planId = null;
+    state.steps = [];
+    state.research = { currentIndex: 0, selectedIndex: null, detailView: "activity", activities: {}, report: "", done: false, error: null };
+    state.planEditing = false;
+    $("home-error").textContent = "";
+    showView("home");
+  }
+
+  /* 初始化绑定 */
+  function bind() {
+    $("parse-btn").addEventListener("click", parseQuestion);
+    $("question-input").addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") parseQuestion();
+    });
+    $("try-example").addEventListener("click", function () {
+      $("question-input").value = "我是应届生，想比较杭州和成都的 AI 算法工程师岗位、合租月租和不含房租的生活成本，并看看每月大约能剩多少钱。";
+      $("home-error").textContent = "";
+    });
+
+    $("view-plan").addEventListener("click", submitPlan);
+    $("add-city").addEventListener("click", function () {
+      readCityInputs();
+      if (state.scope.cities.length >= 5) return;
+      state.scope.cities.push("");
+      renderCityInputs();
+    });
+    $("scope-cities").addEventListener("click", function (e) {
+      if (e.target && e.target.classList.contains("city-remove")) {
+        readCityInputs();
+        var i = parseInt(e.target.getAttribute("data-index"), 10);
+        if (state.scope.cities.length <= 2) return;
+        state.scope.cities.splice(i, 1);
+        renderCityInputs();
+      }
+    });
+    $("edit-question").addEventListener("click", function () {
+      $("question-input").value = state.question;
+      showView("home");
+    });
+
+    $("modify-scope").addEventListener("click", function () { setPhase("scope"); });
+    $("edit-plan").addEventListener("click", function () { state.planEditing = true; renderPlan(); });
+    $("cancel-plan").addEventListener("click", function () { state.planEditing = false; renderPlan(); });
+    $("regenerate").addEventListener("click", function () {
+      var btn = $("regenerate");
+      btn.disabled = true;
+      btn.textContent = "正在重新生成";
+      postJson("/api/plan", { question: state.question, scope: state.scope, web_search: state.webSearch, local_search: state.localSearch })
+        .then(function (data) {
+          state.planId = data.plan_id;
+          state.steps = data.steps || [];
+          state.planEditing = false;
+          renderPlan();
+        })
+        .catch(function (err) { $("plan-error").textContent = err.message || "重新生成失败。"; })
+        .finally(function () { btn.disabled = false; btn.textContent = "重新生成"; });
+    });
+    $("save-plan").addEventListener("click", function () {
+      var edits = state.steps.map(function (s, i) {
+        var title = document.querySelector('[data-edit="title"][data-index="' + i + '"]');
+        var desc = document.querySelector('[data-edit="desc"][data-index="' + i + '"]');
+        return { title: title ? title.value.trim() : s.title, description: desc ? desc.value.trim() : s.description };
+      });
+      var btn = $("save-plan");
+      btn.disabled = true;
+      postJson("/api/plan/" + state.planId + "/edit", { steps: edits })
+        .then(function (data) {
+          state.planId = data.plan_id;
+          state.steps = data.steps || [];
+          state.planEditing = false;
+          renderPlan();
+        })
+        .catch(function (err) { $("plan-error").textContent = err.message || "保存失败，请重试。"; })
+        .finally(function () { btn.disabled = false; });
+    });
+    $("start-research").addEventListener("click", startResearch);
+
+    $("follow-current").addEventListener("click", function () {
+      state.research.selectedIndex = null;
+      state.research.detailView = "activity";
+      renderResearchBody();
+    });
+    $("goto-report").addEventListener("click", viewReport);
+    $("retry-research").addEventListener("click", startResearch);
+
+    $("download-report").addEventListener("click", downloadReport);
+    $("report-modify-scope").addEventListener("click", function () { setPhase("scope"); });
+    $("report-new").addEventListener("click", resetAll);
+    $("new-research").addEventListener("click", resetAll);
+  }
+
+  loadConfig().then(bind);
+})();
+</script>
+</body>
+</html>

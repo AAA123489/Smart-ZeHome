@@ -1,0 +1,839 @@
+{
+  "summary": {
+    "cases": 21,
+    "passed": 21,
+    "completion_rate": 1.0,
+    "citation_precision": 0.8261,
+    "citation_coverage": 0.8649,
+    "avg_seconds": 58.0,
+    "total_tokens": 626396,
+    "avg_tokens": 29828.4
+  },
+  "results": [
+    {
+      "id": "explicit-sh-cd",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 108.9,
+      "tokens": {
+        "input_tokens": 35062,
+        "output_tokens": 6403,
+        "total_tokens": 41465
+      },
+      "citation": {
+        "refs": 39,
+        "verified": 34,
+        "evidence": 38,
+        "covered": 34
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "成都": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-sh-hz",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 91.16,
+      "tokens": {
+        "input_tokens": 32937,
+        "output_tokens": 6218,
+        "total_tokens": 39155
+      },
+      "citation": {
+        "refs": 34,
+        "verified": 30,
+        "evidence": 35,
+        "covered": 30
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "杭州": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-sh-sz",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 70.58,
+      "tokens": {
+        "input_tokens": 30615,
+        "output_tokens": 5428,
+        "total_tokens": 36043
+      },
+      "citation": {
+        "refs": 32,
+        "verified": 26,
+        "evidence": 32,
+        "covered": 26
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "深圳": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "深圳",
+            "salary_low": 15500.0,
+            "salary_high": 19750.0,
+            "rent": 2800.0,
+            "living": 2226.0,
+            "conservative": 10474.0,
+            "optimistic": 14724.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-sh-nj",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 58.91,
+      "tokens": {
+        "input_tokens": 31218,
+        "output_tokens": 5836,
+        "total_tokens": 37054
+      },
+      "citation": {
+        "refs": 31,
+        "verified": 26,
+        "evidence": 32,
+        "covered": 26
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "南京": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "南京",
+            "salary_low": 19500.0,
+            "salary_high": 28000.0,
+            "rent": 1500.0,
+            "living": 3179.0,
+            "conservative": 14821.0,
+            "optimistic": 23321.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-hz-cd",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 64.07,
+      "tokens": {
+        "input_tokens": 35632,
+        "output_tokens": 6565,
+        "total_tokens": 42197
+      },
+      "citation": {
+        "refs": 40,
+        "verified": 36,
+        "evidence": 39,
+        "covered": 36
+      },
+      "detail": {
+        "per_city": {
+          "杭州": true,
+          "成都": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          },
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-hz-sz",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 54.2,
+      "tokens": {
+        "input_tokens": 31423,
+        "output_tokens": 5657,
+        "total_tokens": 37080
+      },
+      "citation": {
+        "refs": 33,
+        "verified": 28,
+        "evidence": 33,
+        "covered": 28
+      },
+      "detail": {
+        "per_city": {
+          "杭州": true,
+          "深圳": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          },
+          {
+            "city": "深圳",
+            "salary_low": 15500.0,
+            "salary_high": 19750.0,
+            "rent": 2800.0,
+            "living": 2226.0,
+            "conservative": 10474.0,
+            "optimistic": 14724.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-hz-nj",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 66.68,
+      "tokens": {
+        "input_tokens": 32082,
+        "output_tokens": 6081,
+        "total_tokens": 38163
+      },
+      "citation": {
+        "refs": 31,
+        "verified": 28,
+        "evidence": 33,
+        "covered": 28
+      },
+      "detail": {
+        "per_city": {
+          "杭州": true,
+          "南京": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          },
+          {
+            "city": "南京",
+            "salary_low": 19500.0,
+            "salary_high": 28000.0,
+            "rent": 1500.0,
+            "living": 3179.0,
+            "conservative": 14821.0,
+            "optimistic": 23321.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-cd-sz",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 58.94,
+      "tokens": {
+        "input_tokens": 33794,
+        "output_tokens": 6267,
+        "total_tokens": 40061
+      },
+      "citation": {
+        "refs": 37,
+        "verified": 16,
+        "evidence": 36,
+        "covered": 32
+      },
+      "detail": {
+        "per_city": {
+          "成都": true,
+          "深圳": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          },
+          {
+            "city": "深圳",
+            "salary_low": 15500.0,
+            "salary_high": 19750.0,
+            "rent": 2800.0,
+            "living": 2226.0,
+            "conservative": 10474.0,
+            "optimistic": 14724.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-cd-nj",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 62.75,
+      "tokens": {
+        "input_tokens": 33955,
+        "output_tokens": 6198,
+        "total_tokens": 40153
+      },
+      "citation": {
+        "refs": 36,
+        "verified": 24,
+        "evidence": 36,
+        "covered": 32
+      },
+      "detail": {
+        "per_city": {
+          "成都": true,
+          "南京": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          },
+          {
+            "city": "南京",
+            "salary_low": 19500.0,
+            "salary_high": 28000.0,
+            "rent": 1500.0,
+            "living": 3179.0,
+            "conservative": 14821.0,
+            "optimistic": 23321.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "explicit-sz-nj",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 52.12,
+      "tokens": {
+        "input_tokens": 29535,
+        "output_tokens": 5431,
+        "total_tokens": 34966
+      },
+      "citation": {
+        "refs": 29,
+        "verified": 24,
+        "evidence": 30,
+        "covered": 24
+      },
+      "detail": {
+        "per_city": {
+          "深圳": true,
+          "南京": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "深圳",
+            "salary_low": 15500.0,
+            "salary_high": 19750.0,
+            "rent": 2800.0,
+            "living": 2226.0,
+            "conservative": 10474.0,
+            "optimistic": 14724.0
+          },
+          {
+            "city": "南京",
+            "salary_low": 19500.0,
+            "salary_high": 28000.0,
+            "rent": 1500.0,
+            "living": 3179.0,
+            "conservative": 14821.0,
+            "optimistic": 23321.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "natural-sh-hz",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 55.46,
+      "tokens": {
+        "input_tokens": 33329,
+        "output_tokens": 6158,
+        "total_tokens": 39487
+      },
+      "citation": {
+        "refs": 34,
+        "verified": 30,
+        "evidence": 35,
+        "covered": 30
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "杭州": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "natural-cd-sz",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 125.5,
+      "tokens": {
+        "input_tokens": 34153,
+        "output_tokens": 6146,
+        "total_tokens": 40299
+      },
+      "citation": {
+        "refs": 37,
+        "verified": 32,
+        "evidence": 36,
+        "covered": 32
+      },
+      "detail": {
+        "per_city": {
+          "成都": true,
+          "深圳": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          },
+          {
+            "city": "深圳",
+            "salary_low": 15500.0,
+            "salary_high": 19750.0,
+            "rent": 2800.0,
+            "living": 2226.0,
+            "conservative": 10474.0,
+            "optimistic": 14724.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "natural-nj-hz",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 103.5,
+      "tokens": {
+        "input_tokens": 32369,
+        "output_tokens": 6024,
+        "total_tokens": 38393
+      },
+      "citation": {
+        "refs": 31,
+        "verified": 28,
+        "evidence": 33,
+        "covered": 28
+      },
+      "detail": {
+        "per_city": {
+          "南京": true,
+          "杭州": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "南京",
+            "salary_low": 19500.0,
+            "salary_high": 28000.0,
+            "rent": 1500.0,
+            "living": 3179.0,
+            "conservative": 14821.0,
+            "optimistic": 23321.0
+          },
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "natural-city-suffix",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 92.08,
+      "tokens": {
+        "input_tokens": 31285,
+        "output_tokens": 5862,
+        "total_tokens": 37147
+      },
+      "citation": {
+        "refs": 32,
+        "verified": 26,
+        "evidence": 32,
+        "covered": 26
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "深圳": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海市",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "深圳市",
+            "salary_low": 15500.0,
+            "salary_high": 19750.0,
+            "rent": 2800.0,
+            "living": 2226.0,
+            "conservative": 10474.0,
+            "optimistic": 14724.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "natural-job-variant",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 87.93,
+      "tokens": {
+        "input_tokens": 36052,
+        "output_tokens": 6469,
+        "total_tokens": 42521
+      },
+      "citation": {
+        "refs": 40,
+        "verified": 36,
+        "evidence": 39,
+        "covered": 36
+      },
+      "detail": {
+        "per_city": {
+          "杭州": true,
+          "成都": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          },
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "natural-cd-nj",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 63.77,
+      "tokens": {
+        "input_tokens": 34865,
+        "output_tokens": 6647,
+        "total_tokens": 41512
+      },
+      "citation": {
+        "refs": 36,
+        "verified": 32,
+        "evidence": 36,
+        "covered": 32
+      },
+      "detail": {
+        "per_city": {
+          "成都": true,
+          "南京": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          },
+          {
+            "city": "南京",
+            "salary_low": 19500.0,
+            "salary_high": 28000.0,
+            "rent": 1500.0,
+            "living": 3179.0,
+            "conservative": 14821.0,
+            "optimistic": 23321.0
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-empty",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 0.01,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "请输入需要研究的问题。"
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-whitespace",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 0.01,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "请输入需要研究的问题。"
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-greeting-zh",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 0.01,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "你好，请告诉我你想研究的问题。"
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-greeting-en",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 0.01,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "你好，请告诉我你想研究的问题。"
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-same-city",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 1.36,
+      "tokens": {
+        "input_tokens": 512,
+        "output_tokens": 188,
+        "total_tokens": 700
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "你提到的两座城市都是“上海”，无法进行比较。请补充另一座城市（例如北京、深圳、杭州等），并说明你的岗位经验年限（如应届、3 年、5 年以上），我再帮你比较两地的就业与居住条件、估算月结余。"
+      },
+      "error": ""
+    }
+  ]
+}

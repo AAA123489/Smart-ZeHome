@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "note": "标准答案由 data/relocation_sources.json 按 coder 口径（薪资取端点中位数，租金与生活费取区间中点中位数，单位折算为元/月）计算，区间为基准值 ±15%。online 为 true 的用例默认跳过。",
+  "cases": [
+    {
+      "id": "explicit-sh-cd",
+      "kind": "relocation",
+      "question": "比较上海和成都应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "上海",
+          "成都"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "上海",
+          "成都"
+        ],
+        "values": {
+          "上海": {
+            "conservative": [
+              6806,
+              9208
+            ],
+            "optimistic": [
+              8931,
+              12083
+            ]
+          },
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          }
+        },
+        "higher": "上海"
+      }
+    },
+    {
+      "id": "explicit-sh-hz",
+      "kind": "relocation",
+      "question": "比较上海和杭州应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "上海",
+          "杭州"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "上海",
+          "杭州"
+        ],
+        "values": {
+          "上海": {
+            "conservative": [
+              6806,
+              9208
+            ],
+            "optimistic": [
+              8931,
+              12083
+            ]
+          },
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          }
+        },
+        "higher": "杭州"
+      }
+    },
+    {
+      "id": "explicit-sh-sz",
+      "kind": "relocation",
+      "question": "比较上海和深圳应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "上海",
+          "深圳"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "上海",
+          "深圳"
+        ],
+        "values": {
+          "上海": {
+            "conservative": [
+              6806,
+              9208
+            ],
+            "optimistic": [
+              8931,
+              12083
+            ]
+          },
+          "深圳": {
+            "conservative": [
+              8903,
+              12045
+            ],
+            "optimistic": [
+              12515,
+              16933
+            ]
+          }
+        },
+        "higher": "深圳"
+      }
+    },
+    {
+      "id": "explicit-sh-nj",
+      "kind": "relocation",
+      "question": "比较上海和南京应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "上海",
+          "南京"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "上海",
+          "南京"
+        ],
+        "values": {
+          "上海": {
+            "conservative": [
+              6806,
+              9208
+            ],
+            "optimistic": [
+              8931,
+              12083
+            ]
+          },
+          "南京": {
+            "conservative": [
+              12598,
+              17044
+            ],
+            "optimistic": [
+              19823,
+              26819
+            ]
+          }
+        },
+        "higher": "南京"
+      }
+    },
+    {
+      "id": "explicit-hz-cd",
+      "kind": "relocation",
+      "question": "比较杭州和成都应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "杭州",
+          "成都"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "杭州",
+          "成都"
+        ],
+        "values": {
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          },
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          }
+        },
+        "higher": "杭州"
+      }
+    },
+    {
+      "id": "explicit-hz-sz",
+      "kind": "relocation",
+      "question": "比较杭州和深圳应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "杭州",
+          "深圳"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "杭州",
+          "深圳"
+        ],
+        "values": {
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          },
+          "深圳": {
+            "conservative": [
+              8903,
+              12045
+            ],
+            "optimistic": [
+              12515,
+              16933
+            ]
+          }
+        },
+        "higher": "杭州"
+      }
+    },
+    {
+      "id": "explicit-hz-nj",
+      "kind": "relocation",
+      "question": "比较杭州和南京应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "杭州",
+          "南京"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "杭州",
+          "南京"
+        ],
+        "values": {
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          },
+          "南京": {
+            "conservative": [
+              12598,
+              17044
+            ],
+            "optimistic": [
+              19823,
+              26819
+            ]
+          }
+        },
+        "higher": "南京"
+      }
+    },
+    {
+      "id": "explicit-cd-sz",
+      "kind": "relocation",
+      "question": "比较成都和深圳应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "成都",
+          "深圳"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "成都",
+          "深圳"
+        ],
+        "values": {
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          },
+          "深圳": {
+            "conservative": [
+              8903,
+              12045
+            ],
+            "optimistic": [
+              12515,
+              16933
+            ]
+          }
+        },
+        "higher": "深圳"
+      }
+    },
+    {
+      "id": "explicit-cd-nj",
+      "kind": "relocation",
+      "question": "比较成都和南京应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "成都",
+          "南京"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "成都",
+          "南京"
+        ],
+        "values": {
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          },
+          "南京": {
+            "conservative": [
+              12598,
+              17044
+            ],
+            "optimistic": [
+              19823,
+              26819
+            ]
+          }
+        },
+        "higher": "南京"
+      }
+    },
+    {
+      "id": "explicit-sz-nj",
+      "kind": "relocation",
+      "question": "比较深圳和南京应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "深圳",
+          "南京"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "深圳",
+          "南京"
+        ],
+        "values": {
+          "深圳": {
+            "conservative": [
+              8903,
+              12045
+            ],
+            "optimistic": [
+              12515,
+              16933
+            ]
+          },
+          "南京": {
+            "conservative": [
+              12598,
+              17044
+            ],
+            "optimistic": [
+              19823,
+              26819
+            ]
+          }
+        },
+        "higher": "南京"
+      }
+    },
+    {
+      "id": "explicit-five-cities",
+      "kind": "relocation",
+      "question": "比较上海、深圳、杭州、成都、南京五座城市应届 AI 算法工程师的月结余",
+      "request": {
+        "cities": [
+          "上海",
+          "深圳",
+          "杭州",
+          "成都",
+          "南京"
+        ],
+        "job": "AI算法工程师",
+        "experience": "应届生"
+      },
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "上海",
+          "深圳",
+          "杭州",
+          "成都",
+          "南京"
+        ],
+        "values": {
+          "上海": {
+            "conservative": [
+              6806,
+              9208
+            ],
+            "optimistic": [
+              8931,
+              12083
+            ]
+          },
+          "深圳": {
+            "conservative": [
+              8903,
+              12045
+            ],
+            "optimistic": [
+              12515,
+              16933
+            ]
+          },
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          },
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          },
+          "南京": {
+            "conservative": [
+              12598,
+              17044
+            ],
+            "optimistic": [
+              19823,
+              26819
+            ]
+          }
+        },
+        "higher": "南京"
+      }
+    },
+    {
+      "id": "natural-sh-hz",
+      "kind": "relocation",
+      "question": "我想比较一下上海和杭州，应届 AI 算法工程师，哪边每月能剩更多钱？",
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "上海",
+          "杭州"
+        ],
+        "values": {
+          "上海": {
+            "conservative": [
+              6806,
+              9208
+            ],
+            "optimistic": [
+              8931,
+              12083
+            ]
+          },
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          }
+        },
+        "higher": "杭州"
+      }
+    },
+    {
+      "id": "natural-cd-sz",
+      "kind": "relocation",
+      "question": "帮我看看成都和深圳做 AI 算法应届生，扣掉房租和生活费每月还能剩多少",
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "成都",
+          "深圳"
+        ],
+        "values": {
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          },
+          "深圳": {
+            "conservative": [
+              8903,
+              12045
+            ],
+            "optimistic": [
+              12515,
+              16933
+            ]
+          }
+        },
+        "higher": "深圳"
+      }
+    },
+    {
+      "id": "natural-nj-hz",
+      "kind": "relocation",
+      "question": "南京和杭州，AI算法工程师应届，月结余对比",
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "南京",
+          "杭州"
+        ],
+        "values": {
+          "南京": {
+            "conservative": [
+              12598,
+              17044
+            ],
+            "optimistic": [
+              19823,
+              26819
+            ]
+          },
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          }
+        },
+        "higher": "南京"
+      }
+    },
+    {
+      "id": "natural-city-suffix",
+      "kind": "relocation",
+      "question": "上海市和深圳市，应届 AI 算法工程师，比较每月结余",
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "上海",
+          "深圳"
+        ],
+        "values": {
+          "上海": {
+            "conservative": [
+              6806,
+              9208
+            ],
+            "optimistic": [
+              8931,
+              12083
+            ]
+          },
+          "深圳": {
+            "conservative": [
+              8903,
+              12045
+            ],
+            "optimistic": [
+              12515,
+              16933
+            ]
+          }
+        },
+        "higher": "深圳"
+      }
+    },
+    {
+      "id": "natural-job-variant",
+      "kind": "relocation",
+      "question": "杭州和成都人工智能算法工程师校招，哪边月结余更高",
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "杭州",
+          "成都"
+        ],
+        "values": {
+          "杭州": {
+            "conservative": [
+              9688,
+              13108
+            ],
+            "optimistic": [
+              18188,
+              24608
+            ]
+          },
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          }
+        },
+        "higher": "杭州"
+      }
+    },
+    {
+      "id": "natural-cd-nj",
+      "kind": "relocation",
+      "question": "成都 vs 南京：应届 AI 算法工程师月结余",
+      "expected": {
+        "mode": "relocation",
+        "cities": [
+          "成都",
+          "南京"
+        ],
+        "values": {
+          "成都": {
+            "conservative": [
+              5806,
+              7856
+            ],
+            "optimistic": [
+              10481,
+              14181
+            ]
+          },
+          "南京": {
+            "conservative": [
+              12598,
+              17044
+            ],
+            "optimistic": [
+              19823,
+              26819
+            ]
+          }
+        },
+        "higher": "南京"
+      }
+    },
+    {
+      "id": "edge-empty",
+      "kind": "reply",
+      "question": "",
+      "expected": {
+        "mode": "reply",
+        "equals": "请输入需要研究的问题。"
+      }
+    },
+    {
+      "id": "edge-whitespace",
+      "kind": "reply",
+      "question": "   \n  ",
+      "expected": {
+        "mode": "reply",
+        "equals": "请输入需要研究的问题。"
+      }
+    },
+    {
+      "id": "edge-greeting-zh",
+      "kind": "reply",
+      "question": "你好！",
+      "expected": {
+        "mode": "reply",
+        "equals": "你好，请告诉我你想研究的问题。"
+      }
+    },
+    {
+      "id": "edge-greeting-en",
+      "kind": "reply",
+      "question": "hello",
+      "expected": {
+        "mode": "reply",
+        "equals": "你好，请告诉我你想研究的问题。"
+      }
+    },
+    {
+      "id": "edge-same-city",
+      "kind": "relocation",
+      "question": "比较上海和上海市 AI 算法工程师的月结余",
+      "expected": {
+        "mode": "clarify"
+      }
+    },
+    {
+      "id": "general-python-gap",
+      "kind": "general",
+      "online": true,
+      "question": "Python 3.8.0 和 3.13.0 的正式发布日期分别是哪天？相差多少年？",
+      "expected": {
+        "mode": "report",
+        "checks": [
+          [
+            "2019-10-14",
+            "2019 年 10 月 14 日",
+            "2019年10月14日"
+          ],
+          [
+            "2024-10-07",
+            "2024 年 10 月 7 日",
+            "2024年10月7日"
+          ],
+          [
+            "5 年",
+            "5年"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "general-python-gap-2",
+      "kind": "general",
+      "online": true,
+      "question": "Python 3.9.0 和 3.12.0 的正式发布日期分别是哪天？相差多少年？",
+      "expected": {
+        "mode": "report",
+        "checks": [
+          [
+            "2020-10-05",
+            "2020 年 10 月 5 日",
+            "2020年10月5日"
+          ],
+          [
+            "2023-10-02",
+            "2023 年 10 月 2 日",
+            "2023年10月2日"
+          ],
+          [
+            "3 年",
+            "3年"
+          ]
+        ]
+      }
+    }
+  ]
+}

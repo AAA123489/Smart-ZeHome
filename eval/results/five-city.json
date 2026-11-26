@@ -1,0 +1,89 @@
+{
+  "summary": {
+    "cases": 1,
+    "passed": 1,
+    "completion_rate": 1.0,
+    "citation_precision": 0.8871,
+    "citation_coverage": 0.8605,
+    "avg_seconds": 107.98,
+    "total_tokens": 74065,
+    "avg_tokens": 74065.0
+  },
+  "results": [
+    {
+      "id": "explicit-five-cities",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 107.98,
+      "tokens": {
+        "input_tokens": 64157,
+        "output_tokens": 9908,
+        "total_tokens": 74065
+      },
+      "citation": {
+        "refs": 62,
+        "verified": 55,
+        "evidence": 86,
+        "covered": 74
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "深圳": true,
+          "杭州": true,
+          "成都": true,
+          "南京": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "深圳",
+            "salary_low": 15500.0,
+            "salary_high": 19750.0,
+            "rent": 2800.0,
+            "living": 2226.0,
+            "conservative": 10474.0,
+            "optimistic": 14724.0
+          },
+          {
+            "city": "杭州",
+            "salary_low": 15000.0,
+            "salary_high": 25000.0,
+            "rent": 1475.0,
+            "living": 2127.0,
+            "conservative": 11398.0,
+            "optimistic": 21398.0
+          },
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          },
+          {
+            "city": "南京",
+            "salary_low": 19500.0,
+            "salary_high": 28000.0,
+            "rent": 1500.0,
+            "living": 3179.0,
+            "conservative": 14821.0,
+            "optimistic": 23321.0
+          }
+        ]
+      },
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "summary": {
+    "cases": 1,
+    "passed": 1,
+    "completion_rate": 1.0,
+    "citation_precision": 0.8718,
+    "citation_coverage": 0.8947,
+    "avg_seconds": 94.09,
+    "total_tokens": 41942,
+    "avg_tokens": 41942.0
+  },
+  "results": [
+    {
+      "id": "explicit-sh-cd",
+      "kind": "relocation",
+      "passed": true,
+      "seconds": 94.09,
+      "tokens": {
+        "input_tokens": 35241,
+        "output_tokens": 6701,
+        "total_tokens": 41942
+      },
+      "citation": {
+        "refs": 39,
+        "verified": 34,
+        "evidence": 38,
+        "covered": 34
+      },
+      "detail": {
+        "per_city": {
+          "上海": true,
+          "成都": true
+        },
+        "higher_ok": true,
+        "value": [
+          {
+            "city": "上海",
+            "salary_low": 13000.0,
+            "salary_high": 15500.0,
+            "rent": 2350.0,
+            "living": 2643.0,
+            "conservative": 8007.0,
+            "optimistic": 10507.0
+          },
+          {
+            "city": "成都",
+            "salary_low": 9500.0,
+            "salary_high": 15000.0,
+            "rent": 900.0,
+            "living": 1769.0,
+            "conservative": 6831.0,
+            "optimistic": 12331.0
+          }
+        ]
+      },
+      "error": ""
+    }
+  ]
+}

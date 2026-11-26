@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "cases": 4,
+    "passed": 4,
+    "completion_rate": 1.0,
+    "citation_precision": null,
+    "citation_coverage": null,
+    "avg_seconds": 0.72,
+    "total_tokens": 0,
+    "avg_tokens": 0.0
+  },
+  "results": [
+    {
+      "id": "edge-empty",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 2.86,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "请输入需要研究的问题。"
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-whitespace",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 0.01,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "请输入需要研究的问题。"
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-greeting-zh",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 0.01,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "你好，请告诉我你想研究的问题。"
+      },
+      "error": ""
+    },
+    {
+      "id": "edge-greeting-en",
+      "kind": "reply",
+      "passed": true,
+      "seconds": 0.01,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "citation": {
+        "refs": 0,
+        "verified": 0,
+        "evidence": 0,
+        "covered": 0
+      },
+      "detail": {
+        "report": "你好，请告诉我你想研究的问题。"
+      },
+      "error": ""
+    }
+  ]
+}
